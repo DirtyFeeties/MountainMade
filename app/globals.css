@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-brand-cream:    #f5f5f0;
+  --color-brand-charcoal: #1c1a18;
+  --color-brand-dark:     #0d0c0b;
+  --color-brand-gray:     #e8e8e3;
+  --color-brand-mid:      #6b6560;
+  --color-brand-announce: #2c2824;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-cormorant);
+  --font-body:    var(--font-inter);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f5f0;
+  color: #1c1a18;
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hover-reveal underline animation for nav/footer links */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Static underline for CTA links like "PORTFOLIO", "CONTACT" */
+.link-underline-static {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+/* Hero slideshow progress bar animation */
+@keyframes progress-fill {
+  from { width: 0% }
+  to   { width: 100% }
+}
+.hero-progress-bar {
+  animation: progress-fill 5s linear forwards;
+}
+
+/* FAQ accordion arrow */
+details summary {
+  list-style: none;
+  cursor: pointer;
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary .faq-arrow {
+  transition: transform 0.2s ease;
+}
+details[open] summary .faq-arrow {
+  transform: rotate(180deg);
 }
